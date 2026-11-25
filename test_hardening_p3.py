@@ -196,7 +196,7 @@ class TestOutputSchemaConformance:
     def test_send_email_without_cc_bcc_matches_schema(self, monkeypatch):
         adapter = _ADAPTERS["SendResult"]
         adapter.validate_python({"status": "sent", "to": "x@y.z", "subject": "s",
-                                 "cc": None, "bcc": None})
+                                 "cc": None, "bcc": None, "sent_copy": None})
 
 
 class FakeIMAPForSchema:
