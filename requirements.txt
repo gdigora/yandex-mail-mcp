@@ -1,4 +1,4 @@
-mcp>=1.0,<2  # 2.x renames FastMCP to MCPServer and breaks `from mcp.server.fastmcp import FastMCP`
+mcp>=2,<3  # 2.x removed mcp.server.fastmcp; server uses mcp.server.mcpserver.MCPServer
 python-dotenv
 imapclient
 pytest

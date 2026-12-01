@@ -23,10 +23,10 @@ from pathlib import Path
 from contextlib import contextmanager
 from typing import Optional, TypedDict
 from dotenv import load_dotenv
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from imapclient import imap_utf7
 
-VERSION = "0.0.1"
+VERSION = "0.0.2"
 
 # Structured-output annotations (mcp >= 1.10 emits a single compact
 # structuredContent JSON per call instead of one text block per list item).
@@ -85,7 +85,7 @@ PASSWORD = os.getenv("YANDEX_APP_PASSWORD")
 _TLS_CONTEXT = ssl.create_default_context()
 
 # Create MCP server
-mcp = FastMCP("Yandex Mail")
+mcp = MCPServer("Yandex Mail", version=VERSION)
 
 
 def decode_mime_header(header_value: str) -> str:
