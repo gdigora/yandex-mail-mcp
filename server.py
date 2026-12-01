@@ -19,10 +19,10 @@ from pathlib import Path
 from contextlib import contextmanager
 from typing import Optional
 from dotenv import load_dotenv
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from imapclient import imap_utf7
 
-VERSION = "0.0.1"
+VERSION = "0.0.2"
 
 # Load environment variables from script's directory
 SCRIPT_DIR = Path(__file__).parent.resolve()
@@ -43,7 +43,7 @@ EMAIL = os.getenv("YANDEX_EMAIL")
 PASSWORD = os.getenv("YANDEX_APP_PASSWORD")
 
 # Create MCP server
-mcp = FastMCP("Yandex Mail")
+mcp = MCPServer("Yandex Mail", version=VERSION)
 
 
 def decode_mime_header(header_value: str) -> str:
