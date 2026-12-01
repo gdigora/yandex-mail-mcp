@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.0.2] - 2026-12-01
+
+### Changed
+- Migrate to MCP Python SDK 2: `FastMCP` (from `mcp.server.fastmcp`, removed in 2.x) replaced with `MCPServer` from `mcp.server.mcpserver`; server is now constructed with `version=VERSION` so initialize reports this package's version. Tool decorators (`@mcp.tool()`) and the stdio `mcp.run(transport="stdio")` entrypoint are unchanged.
+- Require `mcp>=2,<3`.
+
 ## [0.0.1] - 2025-12-22
 
 ### Added

@@ -1,4 +1,4 @@
-mcp
+mcp>=2,<3  # 2.x removed mcp.server.fastmcp; server uses mcp.server.mcpserver.MCPServer
 python-dotenv
 imapclient
 pytest
